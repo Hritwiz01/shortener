@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Result</title>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.3/css/bootstrap.min.css}">
+</head>
+
+<body>
+
+<div class="container mt-5">
+
+    <h3>Short URL Created!</h3>
+
+    <p>
+        <strong>Original URL:</strong>
+        <span th:text="${originalUrl}"></span>
+    </p>
+
+    <p>
+        <strong>Short URL:</strong>
+        <a th:href="${shortUrl}" th:text="${shortUrl}"></a>
+    </p>
+
+    <a href="/" class="btn btn-secondary mt-3">Go Back</a>
+
+</div>
+
+</body>
+</html>

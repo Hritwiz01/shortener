@@ -1,0 +1,227 @@
+<!--<!DOCTYPE html>-->
+<!--<html xmlns:th="http://www.thymeleaf.org">-->
+<!--<head>-->
+<!--    <title>URL Shortener</title>-->
+<!--    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.3/css/bootstrap.min.css}">-->
+<!--</head>-->
+
+<!--<body>-->
+<!--<nav class="navbar navbar-dark bg-dark">-->
+<!--    <div class="container">-->
+<!--        <a class="navbar-brand" href="/">URL Shortener</a>-->
+
+<!--        <div>-->
+<!--            <a href="/login" class="btn btn-outline-light me-2">Login</a>-->
+<!--            <a href="/register" class="btn btn-success">Register</a>-->
+<!--        </div>-->
+<!--    </div>-->
+<!--</nav>-->
+<!--<h2>Shorten URL</h2>-->
+
+<!--<form action="/url/shorten" method="post">-->
+<!--    <input name="originalUrl" placeholder="Enter URL" required>-->
+<!--    <button type="submit">Shorten</button>-->
+<!--</form>-->
+
+<!--<hr>-->
+
+<!--<div th:if="${username != null}">-->
+<!--    <h3>Welcome, <span th:text="${username}"></span></h3>-->
+
+<!--    <a href="/logout" class="btn btn-danger">Logout</a>-->
+
+<!--    <hr>-->
+
+<!--    <h4>Your URLs</h4>-->
+
+<!--    <table border="1">-->
+<!--        <tr>-->
+<!--            <th>Original</th>-->
+<!--            <th>Short</th>-->
+<!--            <th>Clicks</th>-->
+<!--        </tr>-->
+
+<!--        <tr th:each="url : ${urls}">-->
+<!--            <td th:text="${url.originalUrl}"></td>-->
+<!--            <td th:text="${url.shortCode}"></td>-->
+<!--            <td th:text="${url.clickCount}"></td>-->
+<!--        </tr>-->
+<!--    </table>-->
+<!--</div>-->
+<!--</body>-->
+<!--</html>-->
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>URL Shortener</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #667eea, #764ba2);
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+
+        .container {
+            width: 80%;
+            margin: auto;
+            margin-top: 40px;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0px 5px 20px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            text-align: center;
+            color: #444;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .logout {
+            background-color: #e74c3c;
+            color: white;
+        }
+
+        .login {
+            background-color: #2ecc71;
+            color: white;
+        }
+
+        form {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        input[type="text"] {
+            width: 60%;
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            padding: 10px 15px;
+            background-color: #3498db;
+            color: white;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .short-url {
+            margin-top: 15px;
+            text-align: center;
+            color: green;
+            font-weight: bold;
+        }
+
+        table {
+            width: 100%;
+            margin-top: 30px;
+            border-collapse: collapse;
+        }
+
+        table th, table td {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+            text-align: center;
+        }
+
+        table th {
+            background-color: #3498db;
+            color: white;
+        }
+
+        table tr:hover {
+            background-color: #f2f2f2;
+        }
+
+        .welcome {
+            font-weight: bold;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+
+    <div class="top-bar">
+
+        <div class="welcome" th:if="${username != null}">
+            Welcome, <span th:text="${username}"></span>
+        </div>
+
+        <div>
+            <!-- 👇 When NOT logged in -->
+            <a th:if="${username == null}" href="/login" class="btn login">Login</a>
+            <a th:if="${username == null}" href="/register" class="btn register">Register</a>
+
+            <!-- 👇 When logged in -->
+            <a th:if="${username != null}" href="/logout" class="btn logout">Logout</a>
+        </div>
+
+    </div>
+
+<h1>🔗 URL Shortener</h1>
+
+
+<form action="/url/shorten" method="post">
+
+    <input type="text" name="originalUrl" placeholder="Enter your URL here..." required>
+
+    <button type="submit">Shorten</button>
+
+</form>
+
+
+<div class="short-url" th:if="${shortUrl != null}">
+    Short URL: <span th:text="${shortUrl}"></span>
+</div>
+
+
+<div th:if="${username != null}">
+
+    <h2>Your URLs</h2>
+
+    <table>
+        <tr>
+            <th>Original URL</th>
+            <th>Short Code</th>
+            <th>Clicks</th>
+        </tr>
+
+        <tr th:each="url : ${urls}">
+            <td th:text="${url.originalUrl}"></td>
+            <td th:text="${url.shortCode}"></td>
+            <td th:text="${url.clickCount}"></td>
+        </tr>
+
+    </table>
+
+</div>
+
+</div>
+
+</body>
+</html>
